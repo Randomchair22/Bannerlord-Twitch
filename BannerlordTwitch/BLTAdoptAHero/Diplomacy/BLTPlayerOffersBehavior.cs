@@ -96,6 +96,12 @@ namespace BLTAdoptAHero
 
         private static string ProposalKey(IFaction proposer, IFaction target) => $"{proposer?.StringId}_{target?.StringId}";
 
+        public void ForgetPeaceKey(IFaction a, IFaction b)
+        {
+            _shownPeaceKeys.Remove(ProposalKey(a, b));
+            _shownPeaceKeys.Remove(ProposalKey(b, a));
+        }
+
         // ── Public entry points (called immediately by Diplomacy.cs so the
         //    player doesn't wait up to an hour for the popup) ─────────────────
 
@@ -194,15 +200,23 @@ namespace BLTAdoptAHero
                 return;
             }
 
+            if (!BLTTreatyManager.Current.CanMakePeace(player, proposer, out string minReason))
+            {
+                InformationManager.DisplayMessage(new InformationMessage($"Peace rejected – {minReason}", Colors.Red));
+                return; // We don't remove the proposal, it can still be accepted once the minimum war time has passed
+            }
+
             IFaction payer = current.IsOffer ? proposer : player;
             IFaction receiver = current.IsOffer ? player : proposer;
 
-            // THE FIX: wrap every game-mutating call in the sanctioning flag so
+            // Wrap every game-mutating call in the sanctioning flag so
             // BLTDiplomacyPatches.Prefix_MakePeaceAction_Apply lets it through
             // instead of rerouting it into the unsolicited-AI-peace path.
             AdoptedHeroFlags._allowDiplomacyAction = true;
             try
             {
+                var war = BLTTreatyManager.Current.GetWar(player, proposer);
+
                 MakePeaceAction.ApplyByKingdomDecision(player, proposer, current.DailyTribute);
                 FactionManager.SetNeutral(player, proposer);
 
@@ -211,7 +225,6 @@ namespace BLTAdoptAHero
 
                 BLTTreatyManager.Current.CreateTruce(player, proposer, 30);
 
-                var war = BLTTreatyManager.Current.GetWar(player, proposer);
                 if (war != null)
                 {
                     if (war.IsMainParticipant(player))
@@ -256,8 +269,7 @@ namespace BLTAdoptAHero
             InformationManager.DisplayMessage(new InformationMessage($"Declined peace with {proposer.Name}", Colors.Black));
         }
 
-        // ── Alliance (unchanged behavior, generalized to IFaction) ──────────
-
+        // ── Alliance (Generalized to IFaction) ──────────
         private void ScanAlliance(IFaction player)
         {
             foreach (var p in BLTTreatyManager.Current.GetAllianceProposalsFor(player))

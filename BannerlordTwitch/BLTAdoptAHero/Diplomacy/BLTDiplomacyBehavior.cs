@@ -75,6 +75,15 @@ namespace BLTAdoptAHero
             {
                 if (BLTTreatyManager.Current == null) return;
 
+                // Don't offer what the viewer isn't allowed to accept yet.
+                if (!BLTTreatyManager.Current.CanMakePeace(aiKingdom, bltKingdom, out string reason))
+                {
+#if DEBUG
+            Log.Trace($"[BLT] No peace proposal {aiKingdom.Name} -> {bltKingdom.Name}: {reason}");
+#endif
+                    return;
+                }
+
                 // Dedup: ignore rapid-fire duplicate calls for the same pair
                 string key = MakeKey(aiKingdom, bltKingdom);
                 if (_recentAIPeaceAttempts.ContainsKey(key))
@@ -131,39 +140,20 @@ namespace BLTAdoptAHero
 
         private void OnMakePeace(IFaction faction1, IFaction faction2, MakePeaceAction.MakePeaceDetail detail)
         {
-            // NOTE: Because the Harmony patch on MakePeaceAction.ApplyInternal blocks peace for all
-            // BLT-involved cases BEFORE the event fires, this handler only receives:
-            //   a) BLT-initiated peace  (_allowDiplomacyAction == true)
-            //   b) Purely AI-vs-AI peace (no BLT kingdoms)
-            // There is no need to re-declare war here.
+            // Fires only after a peace actually succeeded, whoever sanctioned it
+            // (BLT command, native player/BLT, AI vs AI, CharacterReload).
             try
             {
-                if (BLTTreatyManager.Current == null) return;
+                var mgr = BLTTreatyManager.Current;
+                if (mgr == null || faction1 == null || faction2 == null) return;
 
-                var k1 = faction1 as Kingdom;
-                var k2 = faction2 as Kingdom;
-                if (k1 == null || k2 == null) return;
-
-                if (AdoptedHeroFlags._allowDiplomacyAction)
-                {
-                    // BLT-controlled peace — clean up our tracking records
-                    BLTTreatyManager.Current.RemoveWar(k1, k2);
-                    BLTTreatyManager.Current.RemovePeaceProposal(k1, k2);
-                    BLTTreatyManager.Current.RemovePeaceProposal(k2, k1);
+                mgr.RemoveWar(faction1, faction2);
+                mgr.RemovePeaceProposal(faction1, faction2);
+                mgr.RemovePeaceProposal(faction2, faction1);
+                BLTPlayerOffersBehavior.Current?.ForgetPeaceKey(faction1, faction2);
 #if DEBUG
-                    Log.Trace($"[BLT] BLT-initiated peace cleanup: {k1.Name} <-> {k2.Name}");
+        Log.Trace($"[BLT] Peace cleanup: {faction1.Name} <-> {faction2.Name} (sanctioned: {AdoptedHeroFlags._allowDiplomacyAction})");
 #endif
-                    return;
-                }
-
-                // AI-vs-AI peace — just discard any stale war record
-                if (BLTTreatyManager.Current.GetWar(k1, k2) != null)
-                {
-                    BLTTreatyManager.Current.RemoveWar(k1, k2);
-#if DEBUG
-                    Log.Trace($"[BLT] AI-only peace cleanup: {k1.Name} <-> {k2.Name}");
-#endif
-                }
             }
             catch (Exception ex)
             {

@@ -1669,6 +1669,13 @@ namespace BLTAdoptAHero
                 return;
             }
 
+            // Recheck minimum war duration
+            if (!BLTTreatyManager.Current.CanMakePeace(kingdom, proposer, out string minReason))
+            {
+                onFailure($"Can't accept yet – {minReason}");
+                return; // We don't remove the proposal, it can still be accepted once the minimum war time has passed
+            }
+
             // FIXED: Determine payer and receiver based on proposal type
             Kingdom payer = proposal.IsOffer ? proposer : kingdom;
             Kingdom receiver = proposal.IsOffer ? kingdom : proposer;
