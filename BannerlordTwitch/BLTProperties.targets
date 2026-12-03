@@ -276,7 +276,6 @@
     <PropertyGroup>
         <DeployDir>$(BANNERLORD_GAME_DIR)\Modules\$(AssemblyName)\</DeployDir>
         <DeployToGame Condition="'$(DeployToGame)' == ''">false</DeployToGame>
-        <CreatePackage Condition="'$(CreatePackage)' == '' AND $(Configuration.StartsWith('Release'))">true</CreatePackage>
         <CreatePackage Condition="'$(CreatePackage)' == ''">false</CreatePackage>
     </PropertyGroup>
 
