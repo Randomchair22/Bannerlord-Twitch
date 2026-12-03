@@ -1685,6 +1685,7 @@ namespace BLTAdoptAHero
     Log.Trace($"[BLT Peace] IsOffer: {proposal.IsOffer}, DailyTribute: {proposal.DailyTribute}, Duration: {proposal.Duration}");
     Log.Trace($"[BLT Peace] Payer: {payer.Name}, Receiver: {receiver.Name}");
 #endif
+            var war = BLTTreatyManager.Current.GetWar(kingdom, proposer);
 
             AdoptedHeroFlags._allowDiplomacyAction = true;
             try
@@ -1725,7 +1726,6 @@ namespace BLTAdoptAHero
                 BLTTreatyManager.Current.CreateTruce(kingdom, proposer, settings.TruceDuration);
 
                 // Handle war cleanup
-                var war = BLTTreatyManager.Current.GetWar(kingdom, proposer);
                 if (war != null)
                 {
                     if (war.IsMainParticipant(kingdom))
