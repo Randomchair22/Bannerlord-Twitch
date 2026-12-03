@@ -113,8 +113,8 @@
         <Message Importance="High" Text="[BLT CLEAN] Removing $(DeployDir)..." />
         <RemoveDir Condition="!$(DeployDir.EndsWith('Modules\'))" Directories="$(DeployDir)" />
     </Target>
-    
-    <Target Name="Package" DependsOnTargets="SetModuleVersion">
+
+	<Target Name="Package" DependsOnTargets="SetModuleVersion">
         <PropertyGroup>
             <ArchiverExe Condition="Exists('C:\bin\7zr.exe')">C:\bin\7zr.exe</ArchiverExe>
             <ArchiverExe Condition="'$(ArchiverExe)' == '' AND Exists('C:\Program Files\7-Zip\7z.exe')">C:\Program Files\7-Zip\7z.exe</ArchiverExe>
@@ -136,4 +136,9 @@
         <Delete Files="$(DynamicPackageFullPath)" ContinueOnError="true"/>
         <Exec Command="&quot;$(ArchiverExe)&quot; $(ArchiverArgs)" WorkingDirectory="$(OutputConfigRoot)"/>
     </Target>
+
+	<Target Name="PackageAfterBuild"
+        AfterTargets="SetModuleVersion"
+        DependsOnTargets="Package"
+        Condition="'$(CreatePackage)' == 'true' AND '$(AssemblyName)' == 'BLTConfigure'" />
 </Project>
