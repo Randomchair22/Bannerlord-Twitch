@@ -394,18 +394,17 @@ namespace BLTAdoptAHero
             Kingdom ownKingdom = proposerClan.Kingdom;
             IFaction other = peace.FactionToMakePeaceWith; // verify name in dnSpy
 
-            bool ownIsBlt = ownKingdom?.Leader != null && ownKingdom.Leader.IsAdopted();
-            bool otherIsBlt = !BLTDiplomacyPatches.IsPlayerSide(other)
-                              && BLTDiplomacyPatches.FactionHasAdoptedClan(other);
+            bool ownIsBlt = BLTDiplomacyPatches.IsBltControlled(ownKingdom);
+            bool otherIsBlt = BLTDiplomacyPatches.IsBltControlled(other);
 
-            if (!ownIsBlt && !otherIsBlt) return true; // plain AI vs AI / AI vs player
+            if (!ownIsBlt && !otherIsBlt) return true; // nothing BLT-ruled involved
 
-            // AI kingdom wants peace with a BLT kingdom: turn it into a BLT proposal
+            // AI kingdom wants peace with a BLT-ruled kingdom: convert to a BLT proposal
             if (!ownIsBlt && ownKingdom != null && other is Kingdom bltKingdom)
                 BLTDiplomacyBehavior.Current?.HandleAIPeaceAttempt(ownKingdom, bltKingdom);
 
 #if DEBUG
-    Log.Trace($"[BLT] Blocked AI peace proposal: {proposerClan.Kingdom?.Name} -> {other?.Name}");
+    Log.Trace($"[BLT] Blocked AI peace proposal: {ownKingdom?.Name} -> {other?.Name}");
 #endif
             return false;
         }
