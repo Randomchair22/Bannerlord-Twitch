@@ -822,6 +822,45 @@ namespace BLTAdoptAHero
 
         #region Public API
 
+        /// <summary>
+        /// Called after a peace between f1 and f2 has taken effect. Rebuilds any tracked war
+        /// that spanned the two so it only keeps participants still at war with the other side,
+        /// re-rooting the record if a main participant dropped out. Removes it if nobody is left.
+        /// </summary>
+        public void ReconcileWarsAfterPeace(IFaction f1, IFaction f2)
+        {
+            foreach (var kvp in _wars.ToList())
+            {
+                var war = kvp.Value;
+                bool opposed = (war.IsAttackerSide(f1) && war.IsDefenderSide(f2))
+                            || (war.IsDefenderSide(f1) && war.IsAttackerSide(f2));
+                if (!opposed) continue;
+
+                var attackers = new[] { war.GetAttacker() }.Concat(war.GetAttackerAllies())
+                    .Where(f => f != null).ToList();
+                var defenders = new[] { war.GetDefender() }.Concat(war.GetDefenderAllies())
+                    .Where(f => f != null).ToList();
+
+                // Keep only members that still fight someone on the other side.
+                var liveA = attackers.Where(a => defenders.Any(d => a.IsAtWarWith(d))).ToList();
+                var liveD = defenders.Where(d => attackers.Any(a => a.IsAtWarWith(d))).ToList();
+
+                _wars.Remove(kvp.Key);
+                if (liveA.Count == 0 || liveD.Count == 0) continue; // war is really over
+
+                var mainA = liveA.FirstOrDefault(a => a.StringId == war.Attacker1Id) ?? liveA[0];
+                var mainD = liveD.FirstOrDefault(d => d.StringId == war.Defender1Id) ?? liveD[0];
+
+                var rebuilt = new BLTWar(mainA, mainD) { StartDate = war.StartDate };
+                foreach (var a in liveA.Where(a => a != mainA)) rebuilt.AddAttackerAlly(a);
+                foreach (var d in liveD.Where(d => d != mainD)) rebuilt.AddDefenderAlly(d);
+
+                var key = MakeKey(mainA, mainD);
+                if (key != null && !_wars.ContainsKey(key))
+                    _wars[key] = rebuilt;
+            }
+        }
+
         public bool CanDeclareWar(IFaction declarer, IFaction target, out string reason)
         {
             reason = null;
