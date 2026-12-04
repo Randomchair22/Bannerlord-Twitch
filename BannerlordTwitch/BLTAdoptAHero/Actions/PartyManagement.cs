@@ -41,7 +41,7 @@ namespace BLTAdoptAHero.Actions
          CategoryOrder("Party Orders", 3)]
         private class Settings : IDocumentable
         {
-            // â”€â”€ Army â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Army ────────────────────────────────────────────────────────────
             [LocDisplayName("{=ArmyEnabled}Army"),
              LocCategory("Army", "{=ArmyCat}Army"),
              LocDescription("{=ArmyEnabledDesc}Enable the !party army command"),
@@ -77,7 +77,7 @@ namespace BLTAdoptAHero.Actions
              PropertyOrder(5), UsedImplicitly]
             public float ArmyOrderExpiryDays { get; set; } = 0f;
 
-            // â”€â”€ King army management â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── King army management ─────────────────────────────────────────
             [LocDisplayName("King Army Management"),
              LocCategory("Army", "{=ArmyCat}Army"),
              LocDescription("Allow kings to view, create (NPC-led), and disband any kingdom army by index."),
@@ -162,7 +162,7 @@ namespace BLTAdoptAHero.Actions
              PropertyOrder(19), UsedImplicitly]
             public bool AutoCallPartiesOnCreate { get; set; } = true;
 
-            // â”€â”€ Threat â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Threat ───────────────────────────────────────────────────────
             [LocDisplayName("{=ThreatEnabled}Threat Scan"),
              LocCategory("Threat", "{=ThreatCat}Threat"),
              LocDescription("{=ThreatEnabledDesc}Enable !party army threat scan subcommand"),
@@ -181,7 +181,7 @@ namespace BLTAdoptAHero.Actions
              PropertyOrder(3), UsedImplicitly]
             public float ThreatScanRadius { get; set; } = 15f;
 
-            // â”€â”€ Training â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Training ─────────────────────────────────────────────────────
             [LocDisplayName("Train Enabled"),
              LocCategory("Training", "Training"),
              LocDescription("Enable the !party train command."),
@@ -199,7 +199,7 @@ namespace BLTAdoptAHero.Actions
              PropertyOrder(2), UsedImplicitly]
             public int TrainMaxTier { get; set; } = 0;
 
-            // â”€â”€ Party Orders â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Party Orders ─────────────────────────────────────────────────
             [LocDisplayName("Clan Orders Enabled"),
              LocCategory("Party Orders", "Party Orders"),
              LocDescription("Enable !party [siege/defend/patrol/raid/garrison] commands for individual or all clan parties."),
@@ -334,9 +334,9 @@ namespace BLTAdoptAHero.Actions
                 yield return p;
         }
 
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
         //  EXECUTE
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
 
         protected override void ExecuteInternal(Hero adoptedHero, ReplyContext context, object config,
             Action<string> onSuccess, Action<string> onFailure)
@@ -375,9 +375,9 @@ namespace BLTAdoptAHero.Actions
                 case "disband": HandlePartyDisband(adoptedHero, party, desiredName, onSuccess, onFailure); break;
                 case "train": HandleTrain(settings, adoptedHero, party, desiredName, onSuccess, onFailure); break;
                 case "army": HandleArmy(settings, adoptedHero, party, army, desiredName, onSuccess, onFailure); break;
-                // â”€â”€ Release orders on own party â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                // ── Release orders on own party ────────────────────────────────
                 case "release": HandlePartyRelease(adoptedHero, party, desiredName, onSuccess, onFailure); break;
-                // â”€â”€ Clan party order commands â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+                // ── Clan party order commands ──────────────────────────────────
                 case "siege":
                 case "defend":
                 case "guard":
@@ -389,9 +389,9 @@ namespace BLTAdoptAHero.Actions
             }
         }
 
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
         //  STATUS STRING
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
 
         private static void BuildStatusString(Hero adoptedHero, MobileParty party, Army army, StringBuilder sb)
         {
@@ -510,9 +510,9 @@ namespace BLTAdoptAHero.Actions
             return $"{location} | {activity} | Order: {instruction} {orderTarget?.Name.ToString() ?? "unknown settlement"}";
         }
 
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
         //  GOVERN / CREATE / STATS / DISBAND / TRAIN  (unchanged from original)
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
 
         private void HandleGovern(Hero h, MobileParty party, Army army, string desiredName,
             Action<string> onSuccess, Action<string> onFailure)
@@ -720,9 +720,9 @@ namespace BLTAdoptAHero.Actions
             onSuccess($"Invested {gold}{Naming.Gold} in training | Total fund: {entry2.Fund}{Naming.Gold} | {daily2}{Naming.Gold}/day{tierStr2}");
         }
 
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
         //  RELEASE  (!party release [all])
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
 
         /// <summary>
         /// Cancels the active BLT order on the hero's own party (or all free clan parties
@@ -765,9 +765,9 @@ namespace BLTAdoptAHero.Actions
             onSuccess($"{party.Name} order released â€” AI restored");
         }
 
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
         //  CLAN PARTY ORDERS  (siege / defend / patrol / raid / garrison)
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
 
         /// <summary>
         /// Handles !party [siege|defend|patrol|raid|garrison] &lt;target&gt; [all]
@@ -787,7 +787,7 @@ namespace BLTAdoptAHero.Actions
             if (subCmd == "garrison" && !settings.GarrisonEnabled) { onFailure("Garrison is disabled"); return; }
             if (subCmd == "raid" && !settings.RaidEnabled) { onFailure("Raid is disabled"); return; }
 
-            // â”€â”€ Parse "all" suffix â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Parse "all" suffix ───────────────────────────────────────────
             bool allParties = false;
             string settlementArg = args?.Trim() ?? "";
 
@@ -802,7 +802,7 @@ namespace BLTAdoptAHero.Actions
                 settlementArg = "";
             }
 
-            // â”€â”€ Determine order type â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Determine order type ─────────────────────────────────────────
             var orderType = subCmd switch
             {
                 "siege" => PartyOrderType.Siege,
@@ -814,7 +814,7 @@ namespace BLTAdoptAHero.Actions
                 _ => PartyOrderType.SmartGuard
             };
 
-            // â”€â”€ Collect target parties â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Collect target parties ───────────────────────────────────────
             List<MobileParty> targetParties;
             if (allParties)
             {
@@ -841,7 +841,7 @@ namespace BLTAdoptAHero.Actions
 
             var refParty = targetParties[0];
 
-            // â”€â”€ Resolve primary target settlement â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Resolve primary target settlement ────────────────────────────
             Settlement primaryTarget = null;
             if (!string.IsNullOrWhiteSpace(settlementArg))
             {
@@ -856,7 +856,7 @@ namespace BLTAdoptAHero.Actions
                             .Where(s => s?.IsVillage == true)
                             .OrderBy(s => s.Name.ToString().Length)
                             .FirstOrDefault(s => s.Name.ToString().IndexOf(settlementArg, StringComparison.OrdinalIgnoreCase) >= 0);
-                    // If still null, check all settlements (fortification case â†’ expand to villages later)
+                    // If still null, check all settlements (fortification case → expand to villages later)
                     if (primaryTarget == null)
                         primaryTarget = FindSettlementByNameLoose(settlementArg);
                 }
@@ -906,7 +906,7 @@ namespace BLTAdoptAHero.Actions
                 }
             }
 
-            // â”€â”€ Siege: war & reachability validation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Siege: war & reachability validation ─────────────────────────
             if (orderType == PartyOrderType.Siege)
             {
                 //if (h.Clan.Kingdom == null) { onFailure("You must be in a kingdom to besiege"); return; }
@@ -918,7 +918,7 @@ namespace BLTAdoptAHero.Actions
                 { onFailure("No active wars"); return; }
             }
 
-            // â”€â”€ Garrison: must be friendly fortification â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Garrison: must be friendly fortification ──────────────────────
             if (orderType == PartyOrderType.Garrison)
             {
                 if (primaryTarget != null && !primaryTarget.IsFortification)
@@ -927,18 +927,18 @@ namespace BLTAdoptAHero.Actions
                 { onFailure($"Cannot garrison in hostile settlement {primaryTarget.Name}"); return; }
             }
 
-            // â”€â”€ SmartGuard: target should be a fortification â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── SmartGuard: target should be a fortification ──────────────────
             if (orderType == PartyOrderType.SmartGuard && primaryTarget != null && !primaryTarget.IsFortification)
             {
                 // Non-fortification target: just use regular patrol
                 orderType = PartyOrderType.Patrol;
             }
 
-            // â”€â”€ Defend: must be a fortification (no fallback â€” this is a deliberate command) â”€â”€
+            // ── Defend: must be a fortification (no fallback â€” this is a deliberate command) ──
             if (orderType == PartyOrderType.Defend && primaryTarget != null && !primaryTarget.IsFortification)
             { onFailure($"{primaryTarget.Name} is not a fortification"); return; }
 
-            // â”€â”€ Raid on a fortification â†’ expand to bound villages â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Raid on a fortification → expand to bound villages ────────────
             if (orderType == PartyOrderType.Raid && primaryTarget != null && primaryTarget.IsFortification)
             {
                 var villages = primaryTarget.BoundVillages
@@ -968,13 +968,13 @@ namespace BLTAdoptAHero.Actions
                         {
                             usedIds.Add(available.Settlement.StringId);
                             IssueSinglePartyOrder(settings, h, mp, PartyOrderType.Raid, available.Settlement, null, null);
-                            results.Add($"{mp.LeaderHero?.FirstName}â†’{available.Settlement.Name}");
+                            results.Add($"{mp.LeaderHero?.FirstName}→{available.Settlement.Name}");
                         }
                         else
                         {                     
                             // No more villages; patrol / smart-guard the fortification
                             IssueSinglePartyOrder(settings, h, mp, PartyOrderType.SmartGuard, fortRef, null, null);
-                            results.Add($"{mp.LeaderHero?.FirstName}â†’patrol");
+                            results.Add($"{mp.LeaderHero?.FirstName}→patrol");
                         }
                     }
                     onSuccess($"Raid {primaryTarget.Name}: " + string.Join(", ", results));
@@ -982,7 +982,7 @@ namespace BLTAdoptAHero.Actions
                 return;
             }
 
-            // â”€â”€ Standard issuance â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Standard issuance ─────────────────────────────────────────────
             if (!allParties)
             {
                 IssueSinglePartyOrder(settings, h, targetParties[0], orderType, primaryTarget, onSuccess, onFailure);
@@ -1001,7 +1001,7 @@ namespace BLTAdoptAHero.Actions
                     return;
                 }
                 string tName = primaryTarget?.Name?.ToString() ?? "auto";
-                onSuccess($"{results.Count} parties ordered to {subCmd} â†’ {tName}: {string.Join(", ", results)}");
+                onSuccess($"{results.Count} parties ordered to {subCmd} → {tName}: {string.Join(", ", results)}");
             }
         }
 
@@ -1017,7 +1017,7 @@ namespace BLTAdoptAHero.Actions
             if (mp == null) return;
             if (mp.MapEvent != null) { onFailure?.Invoke($"{mp.Name} is in combat"); return; }
 
-            // â”€â”€ Siege validation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Siege validation ──────────────────────────────────────────────
             if (orderType == PartyOrderType.Siege && target != null)
             {
                 if (!mp.MapFaction.IsAtWarWith(target.MapFaction))
@@ -1049,7 +1049,7 @@ namespace BLTAdoptAHero.Actions
                 }
             }
 
-            // â”€â”€ Raid validation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Raid validation ───────────────────────────────────────────────
             if (orderType == PartyOrderType.Raid && target != null)
             {
                 if (!target.IsVillage)
@@ -1060,7 +1060,7 @@ namespace BLTAdoptAHero.Actions
                 { onFailure?.Invoke($"{target.Name} is already under raid"); return; }
             }
 
-            // â”€â”€ Garrison validation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Garrison validation ───────────────────────────────────────────
             if (orderType == PartyOrderType.Garrison && target != null)
             {
                 if (!target.IsFortification)
@@ -1079,12 +1079,12 @@ namespace BLTAdoptAHero.Actions
             PartyOrderBehavior.Current?.RegisterOrder(h, mp, orderType, target,
                 settings.ArmyMaxReissueAttempts, settings.PartyOrderExpiryDays);
 
-            onSuccess?.Invoke($"{mp.LeaderHero?.Name ?? mp.Name} â†’ {orderType} {target?.Name?.ToString() ?? "auto"}");
+            onSuccess?.Invoke($"{mp.LeaderHero?.Name ?? mp.Name} → {orderType} {target?.Name?.ToString() ?? "auto"}");
         }
 
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
         //  ARMY â€” main dispatcher
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
 
         private void HandleArmy(Settings settings, Hero h, MobileParty party, Army army, string desiredName,
             Action<string> onSuccess, Action<string> onFailure)
@@ -1129,7 +1129,7 @@ namespace BLTAdoptAHero.Actions
             }
         }
 
-        // â”€â”€ STATUS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── STATUS ────────────────────────────────────────────────────────────
 
         private static void ArmyStatus(Hero h, MobileParty party, Army army,
             Action<string> onSuccess, Action<string> onFailure)
@@ -1147,7 +1147,7 @@ namespace BLTAdoptAHero.Actions
             onSuccess(sb.ToString());
         }
 
-        // â”€â”€ DISBAND â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── DISBAND ───────────────────────────────────────────────────────────
 
         private static void ArmyDisband(Settings settings, Hero h, MobileParty party, Army army,
             string tgtArg, Action<string> onSuccess, Action<string> onFailure)
@@ -1201,7 +1201,7 @@ namespace BLTAdoptAHero.Actions
             onSuccess("Army disbanded");
         }
 
-        // â”€â”€ LEAVE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── LEAVE ─────────────────────────────────────────────────────────────
 
         private static void ArmyLeave(Hero h, MobileParty party, Army army,
             Action<string> onSuccess, Action<string> onFailure)
@@ -1224,7 +1224,7 @@ namespace BLTAdoptAHero.Actions
                 DisbandArmyAction.ApplyByUnknownReason(old);
         }
 
-        // â”€â”€ REASSIGN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── REASSIGN ──────────────────────────────────────────────────────────
 
         private static void ArmyReassign(Settings settings, Hero h, MobileParty party, Army army,
             string tgtArg, Action<string> onSuccess, Action<string> onFailure)
@@ -1274,7 +1274,7 @@ namespace BLTAdoptAHero.Actions
             onSuccess($"Army command transferred to {newLeaderParty.LeaderHero.Name}");
         }
 
-        // â”€â”€ KICK (remove n weakest parties from army) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── KICK (remove n weakest parties from army) ─────────────────────────
 
         private static void ArmyKick(Settings settings, Hero h, MobileParty party, Army army,
             string tgtArg, Action<string> onSuccess, Action<string> onFailure)
@@ -1304,7 +1304,7 @@ namespace BLTAdoptAHero.Actions
                     targetArmy = kArmies[armyIdx - 1];
                     countStr = tokens.Length > 2 ? string.Join(" ", tokens.Skip(2)) : "";
                 }
-                // No "army" prefix â†’ act on the king's own army; the whole arg is the count.
+                // No "army" prefix → act on the king's own army; the whole arg is the count.
                 // targetArmy remains null and falls through to the own-army path below.
             }
 
@@ -1351,7 +1351,7 @@ namespace BLTAdoptAHero.Actions
             onSuccess($"Kicked {kicked.Count} parties from {targetArmy.Name}: {string.Join(", ", kicked)}");
         }
 
-        // â”€â”€ GARRISON (army) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── GARRISON (army) ───────────────────────────────────────────────────
 
         private static void CreateKingdomArmy(Kingdom kingdom, MobileParty leader, Settlement gather,
             Army.ArmyTypes type, IEnumerable<MobileParty> members)
@@ -1396,7 +1396,7 @@ namespace BLTAdoptAHero.Actions
             onSuccess($"Army garrisoning at {target.Name}");
         }
 
-        // â”€â”€ RELEASE (army) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── RELEASE (army) ────────────────────────────────────────────────────
 
         /// <summary>
         /// Cancels the active BLT order on the army leader's party and restores normal
@@ -1418,7 +1418,7 @@ namespace BLTAdoptAHero.Actions
             onSuccess($"Army {army.Name} order released â€” AI restored");
         }
 
-        // â”€â”€ VIEW â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── VIEW ──────────────────────────────────────────────────────────────
 
         private static void ArmyView(Settings settings, Hero h,
             Action<string> onSuccess, Action<string> onFailure)
@@ -1495,7 +1495,7 @@ namespace BLTAdoptAHero.Actions
             onSuccess(sb2.ToString().TrimEnd(' ', '|'));
         }
 
-        // â”€â”€ CREATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── CREATE ────────────────────────────────────────────────────────────
 
         private void ArmyCreate(Settings settings, Hero h, MobileParty party, Army army,
     string tgtArg, Action<string> onSuccess, Action<string> onFailure)
@@ -1575,7 +1575,7 @@ namespace BLTAdoptAHero.Actions
                 h.CharacterObject, Log.Sound.Horns2);
         }
 
-        // â”€â”€ TAKEOVER â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── TAKEOVER ──────────────────────────────────────────────────────────
 
         private void ArmyTakeover(Settings settings, Hero h, MobileParty party, Army army,
             string tgtArg, Action<string> onSuccess, Action<string> onFailure)
@@ -1690,7 +1690,7 @@ namespace BLTAdoptAHero.Actions
         }
 
 
-        // â”€â”€ CALL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── CALL ──────────────────────────────────────────────────────────────
 
         private void ArmyCall(Settings settings, Hero h, MobileParty party, Army army,
     string tgtArg, Action<string> onSuccess, Action<string> onFailure)
@@ -1882,7 +1882,7 @@ namespace BLTAdoptAHero.Actions
             Log.ShowInformation($"{h.Name} called {added} parties to {targetArmy.Name}!", h.CharacterObject, Log.Sound.Horns2);
         }
 
-        // â”€â”€ JOIN â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── JOIN ──────────────────────────────────────────────────────────────
 
         private void ArmyJoin(Settings settings, Hero h, MobileParty party, Army army,
             string tgtArg, Action<string> onSuccess, Action<string> onFailure)
@@ -1892,7 +1892,7 @@ namespace BLTAdoptAHero.Actions
             if (party.MapEvent != null) { onFailure("Your party is in combat"); return; }
             if (army != null) { onFailure("You are already in an army â€” use 'army leave' first"); return; }
 
-            // â”€â”€ Independent clan joining a clan army â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Independent clan joining a clan army ───────────────────────────────
             if (h.Clan.Kingdom == null)
             {
                 if (string.IsNullOrWhiteSpace(tgtArg))
@@ -1961,7 +1961,7 @@ namespace BLTAdoptAHero.Actions
                 return;
             }
 
-            // â”€â”€ Kingdom army join â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Kingdom army join ──────────────────────────────────────────────────
             if (string.IsNullOrWhiteSpace(tgtArg))
             { onFailure("Specify an army index. Use 'army view' to list available armies."); return; }
 
@@ -2018,7 +2018,7 @@ namespace BLTAdoptAHero.Actions
             Log.ShowInformation($"{h.Name} joined {targetKArmy.Name} with {addedK} parties!", h.CharacterObject, Log.Sound.Horns2);
         }
 
-        // â”€â”€ ALLOW AI ARMIES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── ALLOW AI ARMIES ───────────────────────────────────────────────────
 
         private static void ArmyAllowAI(Settings settings, Hero h, string arg,
             Action<string> onSuccess, Action<string> onFailure)
@@ -2040,7 +2040,7 @@ namespace BLTAdoptAHero.Actions
             else onFailure("Usage: army allowai [on|off]");
         }
 
-        // â”€â”€ ALLOW BLT ARMIES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── ALLOW BLT ARMIES ──────────────────────────────────────────────────
 
         private static void ArmyAllowBLT(Settings settings, Hero h, string arg,
             Action<string> onSuccess, Action<string> onFailure)
@@ -2062,7 +2062,7 @@ namespace BLTAdoptAHero.Actions
             else onFailure("Usage: army allowblt [on|off]");
         }
 
-        // â”€â”€ THREAT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── THREAT ────────────────────────────────────────────────────────────
 
         private static void ArmyThreat(Settings settings, Hero h, MobileParty party,
             Action<string> onSuccess, Action<string> onFailure)
@@ -2103,12 +2103,12 @@ namespace BLTAdoptAHero.Actions
                 .OrderByDescending(t => t.flee ? t.avoidScore : 0f)
                 .ThenByDescending(t => !t.flee ? t.atkScore : 0f)
                 .Take(settings.ThreatMaxResults)
-                .Select(t => $"[{(t.flee ? "âš  DANGER" : "â†’ ENGAGE")}] {t.name} (Str:{t.eStr:0} vs {ourStr:0})");
+                .Select(t => $"[{(t.flee ? "âš  DANGER" : "→ ENGAGE")}] {t.name} (Str:{t.eStr:0} vs {ourStr:0})");
 
             onSuccess(string.Join(" | ", top));
         }
 
-        // â”€â”€ ORDER (siege / defend / patrol) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ── ORDER (siege / defend / patrol) ───────────────────────────────────
 
         private void ArmyOrder(Settings settings, Hero h, MobileParty party, Army army,
             string subCmd, string tgtArg, Action<string> onSuccess, Action<string> onFailure)
@@ -2154,7 +2154,7 @@ namespace BLTAdoptAHero.Actions
             if (orderType == PartyOrderType.Defend && !target.IsFortification)
             { onFailure($"{target.Name} is not a fortification"); return; }
 
-            // â”€â”€ Siege-specific validation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Siege-specific validation ──────────────────────────────────────────
             if (subCmd == "siege")
             {
                 if (h.Clan.Kingdom != null && !FactionManager.GetEnemyFactions(h.Clan.Kingdom).Any())
@@ -2193,7 +2193,7 @@ namespace BLTAdoptAHero.Actions
             if (!h.IsPartyLeader) { onFailure("You are not leading a party"); return; }
             if (party.MapEvent != null) { onFailure("Your party is in combat"); return; }
 
-            // â”€â”€ Redirect existing army â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Redirect existing army ─────────────────────────────────────────────
             if (army != null && army.LeaderParty == party)
             {
                 army.ArmyType = armyType;
@@ -2201,7 +2201,7 @@ namespace BLTAdoptAHero.Actions
                 PartyOrderBehavior.IssueOrder(party, orderType, target);
                 PartyOrderBehavior.Current?.RegisterOrder(h, party, orderType, target,
                     settings.ArmyMaxReissueAttempts, settings.ArmyOrderExpiryDays);
-                onSuccess($"Army redirected: {subCmd}" + (target != null ? $" â†’ {target.Name}" : ""));
+                onSuccess($"Army redirected: {subCmd}" + (target != null ? $" → {target.Name}" : ""));
                 return;
             }
             if (army != null && army.LeaderParty != party)
@@ -2215,7 +2215,7 @@ namespace BLTAdoptAHero.Actions
 
             Army newArmy;
 
-            // â”€â”€ Kingdom army creation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Kingdom army creation ──────────────────────────────────────────────
             if (h.Clan.Kingdom != null)
             {
                 var vassals = VassalBehavior.Current.GetVassalClans(h.Clan);
@@ -2268,9 +2268,9 @@ namespace BLTAdoptAHero.Actions
                     return;
                 }
                 int mCount = newArmy.Parties.Count - 1;
-                onSuccess($"Gathering {armyType} army ({mCount} joining)" + (target != null ? $" â†’ {target.Name}" : ""));
+                onSuccess($"Gathering {armyType} army ({mCount} joining)" + (target != null ? $" → {target.Name}" : ""));
             }
-            // â”€â”€ Independent clan army creation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Independent clan army creation ────────────────────────────────────
             else // Independent clan army creation
             {
                 MBList<MobileParty> merged;
@@ -2316,7 +2316,7 @@ namespace BLTAdoptAHero.Actions
                     }
 
                     var ldrPos = party.GetPosition2D;
-                    // Priority: own parties â†’ own vassals â†’ allies (incl. their vassals)
+                    // Priority: own parties → own vassals → allies (incl. their vassals)
                     var sorted = ownCandidates.Concat(vassalCandidates).Concat(allyCandidates).Distinct()
                         .OrderBy(p => p.GetPosition2D.Distance(ldrPos));
                     merged = (createCount.HasValue ? sorted.Take(createCount.Value) : sorted).ToMBList();
@@ -2344,19 +2344,19 @@ namespace BLTAdoptAHero.Actions
                     return;
                 }
                 int mCount = newArmy.Parties.Count - 1;
-                onSuccess($"Gathering clan {armyType} army ({mCount} joining)" + (target != null ? $" â†’ {target.Name}" : ""));
+                onSuccess($"Gathering clan {armyType} army ({mCount} joining)" + (target != null ? $" → {target.Name}" : ""));
             }
 
-            // â”€â”€ Shared post-creation setup â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+            // ── Shared post-creation setup ─────────────────────────────────────────
             if (target != null) newArmy.AiBehaviorObject = target;
             PartyOrderBehavior.IssueOrder(party, orderType, target);
             PartyOrderBehavior.Current?.RegisterOrder(h, party, orderType, target,
                 settings.ArmyMaxReissueAttempts, settings.ArmyOrderExpiryDays);
         }
 
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
         //  HELPER METHODS
-        // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        // ─────────────────────────────────────────────────────────────────────
 
         private Settlement FindBestSettlementToTarget(MobileParty party, IFaction faction, bool forSiege)
         {

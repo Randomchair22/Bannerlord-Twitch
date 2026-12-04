@@ -147,7 +147,7 @@ namespace BLTAdoptAHero
                 var mgr = BLTTreatyManager.Current;
                 if (mgr == null || faction1 == null || faction2 == null) return;
 
-                mgr.RemoveWar(faction1, faction2);
+                mgr.ReconcileWarsAfterPeace(faction1, faction2);
                 mgr.RemovePeaceProposal(faction1, faction2);
                 mgr.RemovePeaceProposal(faction2, faction1);
                 BLTPlayerOffersBehavior.Current?.ForgetPeaceKey(faction1, faction2);
